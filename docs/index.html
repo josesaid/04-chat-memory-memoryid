@@ -1,3 +1,53 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><title>04-chat-memory-memoryid</title></head>
-<body><h1>04-chat-memory-memoryid</h1><p>Keep a separate conversation history for each user, identified by a `@MemoryId` parameter.</p></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04-chat-memory-memoryid</title>
+<style>
+  :root { --bg: #0f172a; --card: #1e293b; --text: #e2e8f0; --muted: #94a3b8; --accent: #f59e0b; --border: #334155; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; line-height: 1.6; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px; }
+  h1 { font-size: 1.6rem; margin: 0 0 8px; color: var(--accent); }
+  h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin: 36px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  p.lead { color: var(--muted); margin: 0 0 20px; }
+  .botones { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+  .botones a { border: 1px solid var(--accent); color: var(--accent); padding: 8px 14px; border-radius: 6px; text-decoration: none; font-size: .9rem; }
+  .botones a:hover { background: var(--accent); color: var(--bg); }
+  ul { padding-left: 20px; }
+  li { margin: 6px 0; }
+  code { background: var(--card); padding: 2px 6px; border-radius: 4px; font-size: .9em; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 8px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  th { color: var(--accent); font-weight: 600; }
+  pre { background: var(--card); padding: 14px; border-radius: 8px; overflow-x: auto; border: 1px solid var(--border); }
+  @media (max-width: 480px) { main { padding: 32px 16px; } h1 { font-size: 1.3rem; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>04-chat-memory-memoryid</h1>
+  <p class="lead">Keep a separate conversation history for each user, identified by a `@MemoryId` parameter.</p>
+
+  <div class="botones">
+    <a href="https://github.com/josesaid/04-chat-memory-memoryid">Source on GitHub</a>
+    <a href="https://josesaid.github.io/">All projects</a>
+  </div>
+
+  <h2>What it demonstrates</h2>
+  <ul><li>`@MemoryId` marks the parameter that identifies the conversation.</li><li>`chatMemoryProvider` creates one `MessageWindowChatMemory` per id.</li><li>`MessageWindowChatMemory.withMaxMessages(10)` keeps only the most recent messages.</li><li>Ana introduces her name.</li><li>Luis asks for his name. The model should not know it, because Luis has his own memory.</li></ul>
+
+  <h2>Stack</h2>
+  <table>
+    <thead><tr><th>Component</th><th>Version / detail</th></tr></thead>
+    <tbody><tr><td>Java</td><td>21</td></tr><tr><td>Build</td><td>Maven</td></tr><tr><td>Dependency</td><td>langchain4j-anthropic</td></tr></tbody>
+  </table>
+
+  <h2>Run</h2>
+  <pre><code>export ANTHROPIC_API_KEY=your-key-here
+mvn -q compile exec:java</code></pre>
+</main>
+</body>
+</html>
+
