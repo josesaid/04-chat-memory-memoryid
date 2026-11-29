@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 - Chat memory with @MemoryId</title>
+<style>
+  body { background: #ffffff; color: #111827; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 32px 24px; }
+  h1 { font-size: 28px; margin: 0 0 8px 0; }
+  p.lead { font-size: 16px; margin: 0 0 20px 0; color: #374151; max-width: 980px; }
+  .frame { border: 1.5px solid #d1d5db; border-radius: 12px; padding: 12px; overflow-x: auto; background: #ffffff; }
+  svg { display: block; width: 100%; height: auto; min-width: 900px; }
+  .name { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-weight: 700; font-size: 14px; fill: #111827; }
+  .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace; font-size: 11px; fill: #1f2937; }
+  .lbl { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12px; fill: #374151; }
+  .lbl-fail { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 12px; fill: #b45309; font-weight: 600; }
+  .grp { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; fill: #1d4ed8; }
+  .box { fill: #ffffff; stroke: #1f2937; stroke-width: 1.5; }
+  .group { fill: #dbeafe; stroke: #2563eb; stroke-width: 1.5; stroke-dasharray: 6 4; }
+  .flow { fill: none; stroke: #1f2937; stroke-width: 1.5; marker-end: url(#arrow); }
+  .feedback { fill: none; stroke: #4b5563; stroke-width: 1.5; stroke-dasharray: 6 4; marker-end: url(#arrow); }
+  .fail { fill: none; stroke: #b45309; stroke-width: 1.5; stroke-dasharray: 6 4; marker-end: url(#arrowFail); }
+</style>
+</head>
+<body>
+<h1>04 - Chat memory with @MemoryId</h1>
+<p class="lead">Each user id passed to the assistant selects its own MessageWindowChatMemory, so Ana and Luis keep separate conversation histories.</p>
+<div class="frame">
+<svg viewBox="0 0 1560 530" role="img" aria-label="Architecture and main flow of the chat memory with MemoryId project">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1f2937"/>
+    </marker>
+    <marker id="arrowFail" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <rect class="group" x="550" y="85" width="470" height="295" rx="8"/>
+  <text class="grp" x="570" y="108">1 Memory per id</text>
+
+  <rect class="box" x="20" y="200" width="150" height="76" rx="6"/>
+  <text class="name" x="95" y="230" text-anchor="middle">Demo runner</text>
+  <text class="code" x="95" y="252" text-anchor="middle">Main.main()</text>
+
+  <rect class="box" x="270" y="200" width="180" height="76" rx="6"/>
+  <text class="name" x="360" y="230" text-anchor="middle">AI service</text>
+  <text class="code" x="360" y="252" text-anchor="middle">chat(@MemoryId, msg)</text>
+
+  <rect class="box" x="270" y="370" width="180" height="76" rx="6"/>
+  <text class="name" x="360" y="400" text-anchor="middle">Builder</text>
+  <text class="code" x="360" y="422" text-anchor="middle">AiServices.builder()</text>
+
+  <text class="code" x="655" y="190" text-anchor="middle">withMaxMessages(10)</text>
+  <rect class="box" x="570" y="200" width="170" height="76" rx="6"/>
+  <text class="name" x="655" y="230" text-anchor="middle">Memory provider</text>
+  <text class="code" x="655" y="252" text-anchor="middle">chatMemoryProvider</text>
+
+  <rect class="box" x="820" y="130" width="170" height="76" rx="6"/>
+  <text class="name" x="905" y="160" text-anchor="middle">Memory: Ana</text>
+  <text class="code" x="905" y="182" text-anchor="middle">MessageWindowChatMemory</text>
+
+  <rect class="box" x="820" y="270" width="170" height="76" rx="6"/>
+  <text class="name" x="905" y="300" text-anchor="middle">Memory: Luis</text>
+  <text class="code" x="905" y="322" text-anchor="middle">MessageWindowChatMemory</text>
+
+  <rect class="box" x="1110" y="200" width="170" height="76" rx="6"/>
+  <text class="name" x="1195" y="230" text-anchor="middle">Chat model</text>
+  <text class="code" x="1195" y="252" text-anchor="middle">AnthropicChatModel</text>
+
+  <rect class="box" x="1370" y="200" width="150" height="76" rx="6"/>
+  <text class="name" x="1445" y="230" text-anchor="middle">Anthropic API</text>
+  <text class="code" x="1445" y="252" text-anchor="middle">api.anthropic.com</text>
+
+  <path class="flow" d="M170 238 H270"/>
+  <text class="lbl" x="220" y="228" text-anchor="middle">chat(id, msg)</text>
+
+  <path class="flow" d="M450 238 H570"/>
+  <text class="lbl" x="510" y="228" text-anchor="middle">lookup by id</text>
+
+  <path class="flow" d="M740 238 H780 V168 H820"/>
+  <text class="lbl" x="780" y="156" text-anchor="middle">id = ana</text>
+
+  <path class="flow" d="M780 238 V308 H820"/>
+  <text class="lbl" x="780" y="332" text-anchor="middle">id = luis</text>
+
+  <path class="flow" d="M1020 238 H1110"/>
+  <text class="lbl" x="1065" y="228" text-anchor="middle">messages</text>
+
+  <path class="flow" d="M1280 238 H1370"/>
+  <text class="lbl" x="1325" y="228" text-anchor="middle">HTTPS</text>
+
+  <path class="flow" d="M130 276 V408 H270"/>
+  <text class="lbl" x="200" y="398" text-anchor="middle">build once</text>
+
+  <path class="flow" d="M360 370 V276"/>
+  <text class="lbl" x="368" y="330">creates proxy</text>
+
+  <path class="flow" d="M450 408 H600 V276"/>
+  <text class="lbl" x="460" y="430">wires provider</text>
+
+  <path class="feedback" d="M1445 276 V490 H60 V276"/>
+  <text class="lbl" x="750" y="512" text-anchor="middle">reply text returned to the caller</text>
+
+  <path class="fail" d="M1445 200 V55 H95 V200"/>
+  <text class="lbl-fail" x="770" y="44" text-anchor="middle">failure: API error or missing key</text>
+</svg>
+</div>
+</body>
+</html>
